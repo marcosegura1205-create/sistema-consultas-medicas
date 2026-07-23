@@ -1,0 +1,34 @@
+<div class="filters">
+    <div class="tabs">
+        <button class="tab" [class.active]="estadoSeleccionado === 'TODOS'" (click)="onTabChange('TODOS')">
+            Todos
+        </button>
+        <button class="tab" [class.active]="estadoSeleccionado === 'PROGRAMADA'" (click)="onTabChange('PROGRAMADA')">
+            Programada
+        </button>
+        <button class="tab" [class.active]="estadoSeleccionado === 'CONFIRMADA'" (click)="onTabChange('CONFIRMADA')">
+            Confirmada
+        </button>
+        <button class="tab" [class.active]="estadoSeleccionado === 'RECHAZADA'" (click)="onTabChange('RECHAZADA')">
+            Rechazada
+        </button>
+        <button class="tab" [class.active]="estadoSeleccionado === 'EN_CONSULTA'" (click)="onTabChange('EN_CONSULTA')">
+            En consulta
+        </button>
+        <button class="tab" [class.active]="estadoSeleccionado === 'FINALIZADA'" (click)="onTabChange('FINALIZADA')">
+            Finalizada
+        </button>
+        <button class="tab" [class.active]="estadoSeleccionado === 'CANCELADA'" (click)="onTabChange('CANCELADA')">
+            Cancelada
+        </button>
+        <button class="tab" [class.active]="estadoSeleccionado === 'REPROGRAMADA'"
+            (click)="onTabChange('REPROGRAMADA')">
+            Reprogramada
+        </button>
+    </div>
+
+    <div class="search">
+        <input type="text" placeholder="Buscar por paciente (nombre) o DNI"
+            (input)="onSearch($any($event.target).value)" />
+    </div>
+</div>

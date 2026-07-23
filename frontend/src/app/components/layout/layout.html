@@ -1,0 +1,10 @@
+<div class="app-layout">
+  <div class="sidebar-overlay" [class.active]="sidebarOpen" (click)="toggleSidebar()"></div>
+  <button class="mobile-menu-btn" (click)="toggleSidebar()">
+    ☰
+  </button>
+  <app-sidebar [open]="sidebarOpen" [class.open]="sidebarOpen"></app-sidebar>
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

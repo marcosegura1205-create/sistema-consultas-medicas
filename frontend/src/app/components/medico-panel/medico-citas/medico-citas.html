@@ -1,0 +1,82 @@
+<div class="page-container">
+    <div class="page-header">
+        <h1>Mis Citas (Médico)</h1>
+        <button class="btn-primary" (click)="onSubmitFecha()">
+            Actualizar
+        </button>
+    </div>
+
+    @if (error) {
+    <div class="error-message">{{ error }}</div>
+    }
+
+    <div class="filters">
+        <label>Fecha (opcional):</label>
+        <input type="date" [(ngModel)]="fechaInput" (change)="onSubmitFecha()" />
+    </div>
+
+    @if (loading) {
+    <div class="loading">Cargando citas...</div>
+    }
+
+    @if (!loading && citas.length === 0) {
+    <div class="empty-state">No hay citas registradas</div>
+    }
+
+    @if (!loading && citas.length > 0) {
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Paciente</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (cita of citas; track cita.id) {
+                <tr>
+                    <td>{{ cita.id }}</td>
+                    <td>{{ cita.fecha }}</td>
+                    <td>{{ cita.hora }}</td>
+                    <td>
+                        {{ cita.paciente?.nombre }} {{ cita.paciente?.apellido }}
+                    </td>
+                    <td>
+                        <span>{{ cita.estado }}</span>
+                    </td>
+                    <td>
+                        <button class="btn-success" (click)="iniciarConsulta(cita)">Iniciar</button>
+
+                        <button class="btn-cancel" (click)="cambiarEstado(cita,'CONFIRMADA')">
+                            Confirmar
+                        </button>
+
+                        <button class="btn-danger" (click)="cambiarEstado(cita,'RECHAZADA')">
+                            Rechazar
+                        </button>
+
+                        @if (cita.estado === 'RECHAZADA') {
+                        <div class="motivo">Motivo: {{ cita.motivoRechazo }}</div>
+                        }
+
+                        <div class="motivo-input">
+                            <label>Motivo de rechazo:</label>
+                            <input type="text" [(ngModel)]="motivoRechazo[cita.id]"
+                                placeholder="Obligatorio al rechazar" />
+                        </div>
+
+                        <button class="btn-primary" (click)="finalizarConsulta(cita, 'demo diagnostico')">
+                            Finalizar (demo)
+                        </button>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    }
+</div>

@@ -1,0 +1,19 @@
+<header class="header">
+  <div class="header-container">
+    <div class="logo">
+      <a routerLink="/dashboard">Consultas Médicas</a>
+    </div>
+
+    <nav class="nav-menu">
+      <a routerLink="/dashboard" class="nav-link">Inicio</a>
+      <a routerLink="/citas" class="nav-link">Citas</a>
+      <a routerLink="/medicos" class="nav-link">Médicos</a>
+      <a routerLink="/pacientes" class="nav-link">Pacientes</a>
+    </nav>
+
+    <div class="user-menu">
+      <span class="username">{{ getUser()?.username }}</span>
+      <button (click)="logout()" class="logout-btn">Cerrar Sesión</button>
+    </div>
+  </div>
+</header>

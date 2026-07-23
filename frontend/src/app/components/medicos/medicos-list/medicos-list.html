@@ -1,0 +1,56 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Médicos</h1>
+    <a routerLink="/medicos/nuevo" class="btn-primary">Nuevo Médico</a>
+  </div>
+
+  @if (error) {
+    <div class="error-message">{{ error }}</div>
+  }
+
+  @if (loading) {
+    <div class="loading">Cargando médicos...</div>
+  }
+
+  @if (!loading && medicos.length === 0) {
+    <div class="empty-state">No hay médicos registrados</div>
+  }
+
+  @if (!loading && medicos.length > 0) {
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Especialidad</th>
+            <th>Teléfono</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (medico of medicos; track medico.id) {
+            <tr>
+              <td>{{ medico.id }}</td>
+              <td>{{ medico.nombre }}</td>
+              <td>{{ medico.apellido }}</td>
+              <td>{{ medico.especialidad }}</td>
+              <td>{{ medico.telefono }}</td>
+              <td>
+                <span [class]="medico.activo ? 'status-active' : 'status-inactive'">
+                  {{ medico.activo ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
+              <td class="actions">
+                <a [routerLink]="['/medicos', medico.id, 'editar']" class="btn-edit">Editar</a>
+                <button (click)="eliminar(medico.id)" class="btn-delete">Eliminar</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

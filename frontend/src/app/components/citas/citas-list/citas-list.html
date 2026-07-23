@@ -1,0 +1,82 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Citas</h1>
+    <a routerLink="/citas/nueva" class="btn-primary">Nueva Cita</a>
+  </div>
+
+  <app-citas-list-filter (estadoChange)="onEstadoChange($event)" (searchChange)="onSearchChange($event)">
+  </app-citas-list-filter>
+
+  @if (error) {
+  <div class="error-message">{{ error }}</div>
+  }
+
+  @if (loading) {
+  <div class="loading">Cargando citas...</div>
+  }
+
+  @if (!loading && citasFiltradas.length === 0) {
+  <div class="empty-state">No hay citas que coincidan con el filtro</div>
+  }
+
+  @if (!loading && citasFiltradas.length > 0) {
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Fecha</th>
+          <th>Hora</th>
+          <th>Paciente</th>
+          <th>Médico</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (cita of citasFiltradas; track cita.id) {
+        <tr>
+          <td>{{ cita.id }}</td>
+          <td>{{ cita.fecha }}</td>
+          <td>{{ cita.hora }}</td>
+          <td>{{ cita.paciente?.nombre }} {{ cita.paciente?.apellido }}</td>
+          <td>Dr. {{ cita.medico?.nombre }} {{ cita.medico?.apellido }}</td>
+          <td>
+            <span [class]="getEstadoClass(cita.estado)">
+              {{ getEstadoLabel(cita.estado) }}
+            </span>
+          </td>
+          <td class="actions">
+            @if (cita.estado === 'PROGRAMADA') {
+            <button (click)="cambiarEstado(cita.id, 'CONFIRMADA')" class="btn-success">Aceptar</button>
+            <button (click)="rechazar(cita.id)" class="btn-danger">Rechazar</button>
+            <button (click)="cancelar(cita.id)" class="btn-cancel">Cancelar</button>
+            }
+
+            @if (cita.estado === 'CONFIRMADA') {
+            <button (click)="cambiarEstado(cita.id, 'EN_CONSULTA')" class="btn-success">Iniciar consulta</button>
+            <button (click)="cancelar(cita.id)" class="btn-danger">Cancelar</button>
+            }
+
+            @if (cita.estado === 'EN_CONSULTA') {
+            <button (click)="cambiarEstado(cita.id, 'FINALIZADA')" class="btn-success">Finalizar</button>
+            }
+
+            @if (cita.estado === 'REPROGRAMADA') {
+            <button (click)="cambiarEstado(cita.id, 'CONFIRMADA')" class="btn-success">Confirmar</button>
+            <button (click)="cancelar(cita.id)" class="btn-danger">Cancelar</button>
+            }
+
+            @if (cita.estado === 'RECHAZADA' || cita.estado === 'CANCELADA' || cita.estado === 'FINALIZADA') {
+            <span class="text-muted">Sin acciones</span>
+            }
+
+            <button (click)="eliminar(cita.id)" class="btn-delete">Eliminar</button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+</div>

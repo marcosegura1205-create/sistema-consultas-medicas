@@ -1,0 +1,6 @@
+.filters{margin:12px 0;}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.tab{background:#111827;color:#e6edf3;border:1px solid #303646;padding:8px 12px;border-radius:10px;cursor:pointer;}
+.tab.active{background:#1f2937;border-color:#4b5563;}
+.search input{width:100%;max-width:420px;background:#0b1220;color:#e6edf3;border:1px solid #303646;border-radius:10px;padding:10px 12px;}
+

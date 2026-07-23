@@ -1,0 +1,80 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Nueva Cita</h1>
+  </div>
+
+  @if (error) {
+    <div class="error-message">{{ error }}</div>
+  }
+
+  <form (ngSubmit)="onSubmit()" class="form-container">
+    <div class="form-group">
+      <label for="pacienteId">Paciente</label>
+      <select
+        id="pacienteId"
+        [(ngModel)]="cita.pacienteId"
+        name="pacienteId"
+        required
+      >
+        <option [value]="0">Seleccione un paciente</option>
+        @for (paciente of pacientes; track paciente.id) {
+          <option [value]="paciente.id">
+            {{ paciente.nombre }} {{ paciente.apellido }} - {{ paciente.dni }}
+          </option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="medicoId">Médico</label>
+      <select
+        id="medicoId"
+        [(ngModel)]="cita.medicoId"
+        name="medicoId"
+        required
+      >
+        <option [value]="0">Seleccione un médico</option>
+        @for (medico of medicos; track medico.id) {
+          <option [value]="medico.id">
+            Dr. {{ medico.nombre }} {{ medico.apellido }} - {{ medico.especialidad }}
+          </option>
+        }
+      </select>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="fecha">Fecha</label>
+        <input
+          type="date"
+          id="fecha"
+          [(ngModel)]="cita.fecha"
+          name="fecha"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="hora">Hora</label>
+        <input
+          type="time"
+          id="hora"
+          [(ngModel)]="cita.hora"
+          name="hora"
+          required
+        />
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="loading" class="btn-primary">
+        @if (loading) {
+          <span>Guardando...</span>
+        } @else {
+          <span>Guardar Cita</span>
+        }
+      </button>
+      <a routerLink="/citas" class="btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>

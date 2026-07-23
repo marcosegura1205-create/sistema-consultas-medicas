@@ -1,0 +1,62 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>{{ isEdit ? 'Editar' : 'Nuevo' }} Médico</h1>
+  </div>
+
+  @if (error) {
+  <div class="error-message">{{ error }}</div>
+  }
+
+  @if (loading && isEdit) {
+  <div class="loading">Cargando...</div>
+  }
+
+  @if (!loading || !isEdit) {
+  <form (ngSubmit)="onSubmit()" class="form-container">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" [(ngModel)]="medico.nombre" name="nombre" placeholder="Ingrese nombre"
+          required />
+      </div>
+
+      <div class="form-group">
+        <label for="apellido">Apellido</label>
+        <input type="text" id="apellido" [(ngModel)]="medico.apellido" name="apellido" placeholder="Ingrese apellido"
+          required />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="colegiatura">Colegiatura</label>
+      <input type="text" id="colegiatura" [(ngModel)]="medico.colegiatura" name="colegiatura"
+        placeholder="Ingrese número de colegiatura" required />
+    </div>
+
+    <div class="form-group">
+      <label for="especialidad">Especialidad</label>
+      <input type="text" id="especialidad" [(ngModel)]="medico.especialidad" name="especialidad"
+        placeholder="Ingrese especialidad" required />
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="telefono">Teléfono</label>
+        <input type="text" id="telefono" [(ngModel)]="medico.telefono" name="telefono" placeholder="Ingrese teléfono" />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Correo</label>
+        <input type="email" id="email" [(ngModel)]="medico.email" name="email" placeholder="Ingrese correo" />
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="loading" class="btn-primary">
+        {{ loading ? 'Guardando...' : 'Guardar' }}
+      </button>
+      <a routerLink="/medicos" class="btn-secondary">Cancelar</a>
+    </div>
+  </form>
+  }
+</div>

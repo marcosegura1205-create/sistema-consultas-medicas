@@ -1,0 +1,40 @@
+<div class="login-container">
+  <div class="login-card">
+    <h1>Clinica DermaLux</h1>
+    <h2>Iniciar Sesión</h2>
+
+    @if (error) {
+      <div class="error-message">{{ error }}</div>
+    }
+
+    <form (submit)="onSubmit()">
+      <div class="form-group">
+        <label for="username">Usuario</label>
+        <input
+          type="text"
+          id="username"
+          [(ngModel)]="username"
+          name="username"
+          placeholder="Ingrese su usuario"
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input
+          type="password"
+          id="password"
+          [(ngModel)]="password"
+          name="password"
+          placeholder="Ingrese su contraseña"
+          autocomplete="current-password"
+        />
+      </div>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Ingresando...' : 'Iniciar Sesión' }}
+      </button>
+    </form>
+  </div>
+</div>

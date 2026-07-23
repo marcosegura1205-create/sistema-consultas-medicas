@@ -1,0 +1,16 @@
+ .page-container{padding:16px}
+ .page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+ .filters{margin:12px 0}
+ .table-container{background:#0f1520;padding:12px;border-radius:12px}
+ table{width:100%;border-collapse:collapse}
+ th,td{padding:10px;border-bottom:1px solid #2a3442;text-align:left}
+ .btn-success{background:#3fb950;color:#fff;border:none;padding:8px 10px;border-radius:6px;cursor:pointer;margin-right:6px}
+ .btn-cancel{background:#8b949e;color:#fff;border:none;padding:8px 10px;border-radius:6px;cursor:pointer;margin-right:6px}
+ .btn-danger{background:#f85149;color:#fff;border:none;padding:8px 10px;border-radius:6px;cursor:pointer}
+ .btn-primary{background:#4f8cff;color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+ .motivo-input{margin-top:8px}
+ input[type='text'],input[type='date']{background:#1c2333;color:#e6edf3;border:1px solid #2a3442;padding:8px;border-radius:8px}
+ .error-message{color:#f85149}
+ .loading{color:#e6edf3}
+ .empty-state{color:#8b949e}
+

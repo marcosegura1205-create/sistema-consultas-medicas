@@ -1,0 +1,44 @@
+<div class="page-container">
+    <div class="page-header">
+        <h1>Pasarela de Pago</h1>
+        <a routerLink="/pagos" class="btn btn-secondary">Volver a Pagos</a>
+    </div>
+
+    <div class="card">
+        <div class="form-group">
+            <label>Seleccione Cita</label>
+            <select [(ngModel)]="citaId">
+                <option [ngValue]="0">-- Seleccionar --</option>
+                @for (c of citas; track c.id) {
+                <option [ngValue]="c.id">#{{ c.id }} - {{ c.fecha }} {{ c.hora }} - {{ c.paciente?.nombre }} {{
+                    c.paciente?.apellido }}</option>
+                }
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Medio de Pago</label>
+            <select [(ngModel)]="medioPago">
+                <option value="YAPE">YAPE</option>
+                <option value="PLIN">PLIN</option>
+                <option value="TARJETA">TARJETA</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Monto</label>
+            <input type="number" [(ngModel)]="monto" placeholder="S/ 0.00" />
+        </div>
+
+        <div class="form-group">
+            <label>Referencia (opcional)</label>
+            <input type="text" [(ngModel)]="referencia" placeholder="N° transacción / referencia" />
+        </div>
+
+        <div class="form-actions">
+            <button class="btn btn-primary" (click)="registrar()" [disabled]="loading">
+                @if (loading) { Procesando... } @else { Registrar Pago }
+            </button>
+        </div>
+    </div>
+</div>

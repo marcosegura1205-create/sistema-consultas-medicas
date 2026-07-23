@@ -1,0 +1,70 @@
+<div class="page-container">
+    <div class="page-header">
+        <h1>Pagos</h1>
+        <a *ngIf="!isMedico" routerLink="/pagos/pasarela" class="btn btn-primary">Pasarela de Pago</a>
+    </div>
+
+    @if (error) {
+    <div class="error-message">{{ error }}</div>
+    }
+
+    @if (loading) {
+    <div class="loading">Cargando pagos...</div>
+    }
+
+    @if (!loading && pagos.length === 0) {
+    <div class="empty-state">No hay pagos registrados</div>
+    }
+
+    @if (!loading && pagos.length > 0) {
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cita</th>
+                    <th>Paciente</th>
+                    <th>Médico</th>
+                    <th>Medio</th>
+                    <th>Monto</th>
+                    <th>Estado pago</th>
+                    <th>Estado cita</th>
+                    <th>Comprobante</th>
+                    <th *ngIf="!isMedico">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (p of pagos; track p.id) {
+                <tr>
+                    <td>{{ p.id }}</td>
+                    <td>{{ p.citaId }}</td>
+                    <td>{{ p.pacienteNombre }}</td>
+                    <td>Dr. {{ p.medicoNombre }}</td>
+                    <td>{{ p.medioPago }}</td>
+                    <td>{{ p.monto }}</td>
+                    <td>
+                        <span class="badge" [class]="pagoEstadoClass(p.estadoPago)">{{ p.estadoPago }}</span>
+                    </td>
+                    <td>
+                        <span [class]="citaEstadoClass(p.estadoCita)">{{ p.estadoCita }}</span>
+                    </td>
+                    <td>
+                        @if (p.comprobanteBase64) {
+                        <a href="data:application/octet-stream;base64,{{ p.comprobanteBase64 }}" target="_blank">Ver</a>
+                        } @else {
+                        <span>—</span>
+                        }
+                    </td>
+                    <td *ngIf="!isMedico">
+                        @if (p.estadoPago === 'PENDIENTE') {
+                        <button class="btn btn-success" (click)="cambiarEstado(p,'PAGADO')">Marcar Pagado</button>
+                        <button class="btn btn-danger" (click)="cambiarEstado(p,'RECHAZADO')">Rechazar</button>
+                        }
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    }
+</div>
